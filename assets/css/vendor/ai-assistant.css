@@ -1,1 +1,579 @@
+/* ==========================================
+   CRAVELLA AI ASSISTANT
+   Premium Pink & White Chat Interface
+========================================== */
 
+#cravella-ai {
+  font-family: "Poppins", Arial, sans-serif;
+  position: relative;
+  z-index: 999999;
+    object-fit: contain;
+
+    animation: aiMotion 3s ease-in-out infinite;
+    transform-origin: center;
+    
+}
+
+
+/* ==========================================
+   FLOATING AI BUTTON
+========================================== */
+
+#cravella-ai-toggle {
+  position: fixed;
+  bottom: 60px;
+  right: 25px;
+
+  width: 65px;
+  height: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+  font-size: 30px;
+  cursor: pointer;
+  z-index: 999999;
+  outline: none;
+  animation: none !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#cravella-ai-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 7px 25px rgba(217, 78, 145, 0.45);
+}
+
+#cravella-ai-toggle:focus,
+#cravella-ai-toggle:active {
+  outline: none;
+}
+
+/* Bot Icon */
+
+.ai-bot-icon {
+  display: block;
+  line-height: 1;
+}
+
+/* Online Status */
+
+.ai-online-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+
+  width: 13px;
+  height: 13px;
+
+  background: #21c779;
+
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+/* ==========================================
+   CHAT WINDOW
+========================================== */
+
+.cravella-ai-window {
+  position: fixed;
+
+  right: 25px;
+  bottom: 105px;
+
+  width: 370px;
+  height: 540px;
+
+  max-height: calc(100vh - 130px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #fff;
+
+  border: 1px solid #f6d5e4;
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+
+  z-index: 999998;
+
+  /* Initially Hidden */
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(12px);
+
+  /* Smooth Animation */
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    visibility 0.2s ease;
+
+  /* Prevent unwanted hover effects */
+
+  animation: none !important;
+}
+
+/* Active Chat Window */
+
+.cravella-ai-window.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+}
+
+/* ==========================================
+   CHAT HEADER
+========================================== */
+
+.cravella-ai-header {
+  width: 100%;
+
+  min-height: 78px;
+
+  padding: 14px 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #f5a6c9, #742d18);
+
+  color: #fff;
+
+  box-sizing: border-box;
+}
+
+.ai-header-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* AI Avatar */
+
+.ai-avatar {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 25px;
+
+ 
+}
+
+/* AI Name */
+
+.ai-header-profile h4 {
+  margin: 0 0 4px;
+
+  color: #fff;
+
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.ai-header-profile span {
+  font-size: 11px;
+  color: #fff;
+}
+
+/* Close Button */
+
+#cravella-ai-close {
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #fff;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+#cravella-ai-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================
+   CHAT BODY
+========================================== */
+
+.cravella-ai-body {
+  flex: 1;
+
+  width: 100%;
+
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: #fff9fc;
+
+  box-sizing: border-box;
+
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar */
+
+.cravella-ai-body::-webkit-scrollbar {
+  width: 5px;
+}
+
+.cravella-ai-body::-webkit-scrollbar-thumb {
+  background: #742d18;
+  border-radius: 10px;
+}
+
+.cravella-ai-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================
+   CHAT MESSAGE
+========================================== */
+
+.ai-message {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin-bottom: 15px;
+
+  width: 100%;
+}
+
+/* Bot Avatar */
+
+.ai-message-avatar {
+  width: 50px;
+  height: 50px;
+
+  min-width: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #fce3ef;
+
+  border-radius: 50%;
+
+  font-size: 17px;
+}
+
+/* Message Content */
+
+.ai-message-content {
+  max-width: 85%;
+
+  padding: 11px 13px;
+
+  background: #fceaf2;
+
+  color: #444;
+
+  border-radius: 4px 13px 13px 13px;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+
+  box-sizing: border-box;
+}
+
+.ai-message-content p {
+  margin: 5px 0;
+}
+
+.ai-message-content strong {
+  font-weight: 600;
+}
+
+/* User Message */
+
+.ai-user-message {
+  justify-content: flex-end;
+}
+
+.ai-user-message .ai-message-content {
+  background: linear-gradient(135deg, #e77caf, #d94e91);
+
+  color: #fff;
+
+  border-radius: 13px 4px 13px 13px;
+}
+
+/* ==========================================
+   TYPING INDICATOR
+========================================== */
+
+#cravella-ai-typing {
+  display: none;
+
+  padding: 7px 15px;
+
+  background: #fff9fc;
+
+  color: #d94e91;
+
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ==========================================
+   QUICK QUESTIONS
+========================================== */
+
+.ai-quick-questions {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 9px 10px;
+
+  background: #fff;
+
+  overflow-x: auto;
+  white-space: nowrap;
+
+  border-top: 1px solid #f9e7ef;
+}
+
+.ai-quick-questions::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-quick-questions button {
+  flex-shrink: 0;
+
+  padding: 7px 11px;
+
+  border: 1px solid #efb5d0;
+  border-radius: 20px;
+
+  background: #fff;
+
+  color: #d94e91;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.ai-quick-questions button:hover {
+  background: #d94e91;
+  color: #fff;
+}
+
+/* ==========================================
+   CHAT FOOTER
+========================================== */
+
+.cravella-ai-footer {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 12px;
+
+  background: #fff;
+
+  border-top: 1px solid #f5dce8;
+
+  box-sizing: border-box;
+}
+
+/* Input */
+
+.cravella-ai-footer input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  height: 42px;
+
+  padding: 0 14px;
+
+  border: 1px solid #eee;
+  border-radius: 25px;
+
+  background: #fff;
+
+  color: #333;
+
+  font-size: 13px;
+
+  outline: none;
+
+  box-sizing: border-box;
+}
+
+.cravella-ai-footer input:focus {
+  border-color: #d94e91;
+
+  box-shadow: 0 0 0 2px rgba(217, 78, 145, 0.08);
+}
+
+.cravella-ai-footer input::placeholder {
+  color: #aaa;
+}
+
+/* Mic & Send Buttons */
+
+.cravella-ai-footer button {
+  width: 40px;
+  height: 40px;
+
+  min-width: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #742d18;
+
+  color: #fff;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.cravella-ai-footer button:hover {
+  background: #742d18;
+  transform: scale(1.04);
+}
+
+.cravella-ai-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Microphone Listening */
+
+#cravella-ai-mic.listening {
+  background: #c62828;
+}
+
+/* ==========================================
+   FOOTER NOTE
+========================================== */
+
+.ai-footer-note {
+  padding: 5px;
+
+  background: #fff;
+
+  color: #aaa;
+
+  text-align: center;
+
+  font-size: 10px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 480px) {
+  .cravella-ai-window {
+    right: 10px;
+    left: 10px;
+
+    bottom: 100px;
+
+    width: auto;
+
+    height: min(540px, calc(100dvh - 110px));
+
+    max-height: none;
+
+    border-radius: 16px;
+  }
+
+  #cravella-ai-toggle {
+    width: 58px;
+    height: 58px;
+
+    right: 15px;
+    bottom: 60px;
+
+    font-size: 27px;
+  }
+
+  .cravella-ai-header {
+    min-height: 70px;
+    padding: 12px;
+  }
+
+  .cravella-ai-body {
+    padding: 70px;
+  }
+
+  .ai-message-content {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .cravella-ai-window,
+  #cravella-ai-toggle,
+  .cravella-ai-footer button {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,15 @@
+Options +FollowSymLinks
+RewriteEngine On
+
+AddType text/html .html .htm
+
+# Existing files and folders ko directly open karein
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Product category URL
+RewriteRule ^products/([^/]+)/?$ products.php?c_name=$1 [L,QSA]
+
+# Product detail URL
+RewriteRule ^product/([^/]+)/?$ product.php?file_name=$1 [L,QSA]
